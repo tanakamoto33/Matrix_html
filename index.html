@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Numbers</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+  }
+  
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<script>
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const fontSize = 16;
+const columns = Math.floor(canvas.width / fontSize);
+
+// Different number systems
+const numberSystems = [
+  ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], // Regular
+  ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'], // Chinese
+  ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'], // Sanskrit/Devanagari
+  ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙']  // Thai
+];
+
+const drops = [];
+for (let i = 0; i < columns; i++) {
+  drops[i] = Math.floor(Math.random() * canvas.height / fontSize) * -1;
+}
+
+function getRandomNumber() {
+  const system = numberSystems[Math.floor(Math.random() * numberSystems.length)];
+  return system[Math.floor(Math.random() * system.length)];
+}
+
+function draw() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  ctx.fillStyle = '#0F0';
+  ctx.font = fontSize + 'px monospace';
+  
+  for (let i = 0; i < drops.length; i++) {
+    const number = getRandomNumber();
+    const x = i * fontSize;
+    const y = drops[i] * fontSize;
+    
+    ctx.fillText(number, x, y);
+    
+    if (y > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 50);
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
